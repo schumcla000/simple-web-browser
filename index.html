@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Browser</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        #url-input {
+            width: 60%;
+            padding: 10px;
+        }
+        #web-viewer {
+            width: 100%;
+            height: 80vh;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Web Viewer</h1>
+    <input type="text" id="url-input" placeholder="Enter a URL" />
+    <button onclick="loadURL()">Go</button>
+    <div>
+        <iframe id="web-viewer"></iframe>
+    </div>
+
+    <script>
+        function loadURL() {
+            var url = document.getElementById("url-input").value;
+            // Check if the URL starts with http:// or https://
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://" + url;
+            }
+            document.getElementById("web-viewer").src = url;
+        }
+    </script>
+</body>
+</html>
